@@ -18,11 +18,11 @@
     "resume": "node src/ghost.js resume"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
-    "globals": "^15.15.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
-    "nock": "^13.5.6"
+    "nock": "^15.0.7"
   },
   "jest": {
     "testEnvironment": "node",
@@ -32,8 +32,8 @@
     ]
   },
   "dependencies": {
-    "better-sqlite3": "^12.8.0",
-    "sqlite-vec": "^0.1.7"
+    "better-sqlite3": "^13.2.0",
+    "sqlite-vec": "^0.1.9"
   },
   "overrides": {
     "glob": "^14.0.9",
