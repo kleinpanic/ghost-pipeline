@@ -2525,8 +2525,11 @@ async function runPreflight(contact, messageText, chatGuid, eventData) {
     return { ok: false, reason: "no_reply_needed" };
   }
 
-  // 2. isLikelySpam — keyword, url, short-code, rate-limit checks
-  if (isLikelySpam(normalized, sanitizedText)) {
+  // 2. isLikelySpam — keyword, url, short-code, rate-limit checks.
+  // Must see the RAW text: sanitizeMessageText below already stripped URLs, so the
+  // url_from_unknown rule could never fire on sanitized text (unknown-number link
+  // messages slid through to the approval-card flow instead of being auto-denied).
+  if (isLikelySpam(normalized, messageText)) {
     return { ok: false, reason: "spam" };
   }
 
